@@ -420,10 +420,4 @@ Requires `ANTHROPIC_API_KEY` set in `backend/.env`.
 
 ---
 
-## Prompts & Design Decisions
 
-All prompts and design specifications used to build this system are checked in under `docs/prompts/`.
-
----
-
-*Built for the Engineering Challenge: Mission-Critical Incident Management System*
