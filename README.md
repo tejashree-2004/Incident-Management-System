@@ -75,6 +75,18 @@
 ```
 
 ---
+## Screenshots
+1. Dashboard:
+
+<img width="1897" height="1009" alt="image" src="https://github.com/user-attachments/assets/35c37528-4734-423b-8cac-43198360b7a7" />
+
+2. Swaager API:
+   <img width="1877" height="1010" alt="image" src="https://github.com/user-attachments/assets/a8caa977-c926-4ec4-8f2b-51eeda4213c5" />
+   
+3.Replay Simulator:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/ba5cd3b9-f5ba-41f0-8853-2ea90206309f" />
+
+
 
 ## Tech Stack & Rationale
 
@@ -419,5 +431,45 @@ Available scenarios: `rdbms_outage`, `cache_cascade`, `mcp_failure`, `full_stack
 Requires `ANTHROPIC_API_KEY` set in `backend/.env`.
 
 ---
+# Prompts and Planning Notes
 
+## Architecture Planning Prompt
+Design a production-grade incident management system using FastAPI, PostgreSQL, MongoDB, Redis, and React with real-time ingestion and replay simulation.
+
+## Backpressure Design Prompt
+Design a bounded async queue system capable of handling up to 10k signals/sec with graceful degradation and fail-fast semantics.
+
+## Replay Simulation Prompt
+Create realistic cascading failure scenarios across RDBMS, Redis cache, APIs, and MCP hosts.
+
+## AI RCA Prompt
+Generate structured root-cause analysis drafts from recent raw signals and incident metadata.
+
+
+# Design Decisions
+
+## Why PostgreSQL?
+Transactional consistency for WorkItem lifecycle and RCA records.
+
+## Why MongoDB?
+Efficient append-only raw signal ingestion and flexible schemas.
+
+## Why Redis?
+Low-latency dashboard reads and hot-path metrics.
+
+## Why FastAPI?
+Async-native architecture with automatic OpenAPI documentation.
+
+## Why asyncio.Queue?
+Decouples ingestion throughput from persistence latency.
+
+## Troubleshooting
+
+### Docker Port Issues (Windows/WSL)
+If localhost:3000 returns ERR_EMPTY_RESPONSE:
+
+```bash
+wsl --shutdown
+docker compose down
+docker compose up --build
 
